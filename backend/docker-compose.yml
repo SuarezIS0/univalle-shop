@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  mongo-users:
+    image: mongo:7
+    container_name: mongo-users
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: users-db
+    volumes:
+      - mongo_users_data:/data/db
+
+  users-service:
+    build:
+      context: ./users-service/users-service
+    container_name: users-service
+    depends_on:
+      - mongo-users
+    environment:
+      PORT: 3001
+      MONGO_URI: mongodb://mongo-users:27017/users-db
+      JWT_SECRET: dev-secret
+    ports:
+      - "3001:3001"
+
+  mongo-catalog:
+    image: mongo:7
+    container_name: mongo-catalog
+    restart: always
+    ports:
+      - "27018:27017"
+    environment:
+      MONGO_INITDB_DATABASE: catalog-db
+    volumes:
+      - mongo_catalog_data:/data/db
+
+  catalog-service:
+    build:
+      context: ./catalog-service/catalog-service
+    container_name: catalog-service
+    depends_on:
+      - mongo-catalog
+    environment:
+      PORT: 3002
+      MONGO_URI: mongodb://mongo-catalog:27017/catalog-db
+    ports:
+      - "3002:3002"
+
+  mongo-orders:
+    image: mongo:7
+    container_name: mongo-orders
+    restart: always
+    ports:
+      - "27019:27017"
+    environment:
+      MONGO_INITDB_DATABASE: orders-db
+    volumes:
+      - mongo_orders_data:/data/db
+
+  orders-service:
+    build:
+      context: ./orders-service/orders-service
+    container_name: orders-service
+    depends_on:
+      - mongo-orders
+    environment:
+      PORT: 3003
+      MONGO_URI: mongodb://mongo-orders:27017/orders-db
+    ports:
+      - "3003:3003"
+
+  api-gateway:
+    build:
+      context: ./api-gateway/api-gateway
+    container_name: api-gateway
+    depends_on:
+      - users-service
+      - catalog-service
+    environment:
+      PORT: 3000
+      USERS_SERVICE_URL: http://users-service:3001/api
+      CATALOG_SERVICE_URL: http://catalog-service:3002/api
+      ORDERS_SERVICE_URL: http://orders-service:3003/api
+    ports:
+      - "3000:3000"
+
+volumes:
+  mongo_users_data:
+  mongo_catalog_data:
+  mongo_orders_data:
+
