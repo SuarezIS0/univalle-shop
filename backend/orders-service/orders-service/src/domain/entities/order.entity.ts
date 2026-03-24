@@ -14,6 +14,8 @@ export class Order {
     public readonly total: number,
     public readonly status: 'PENDING' | 'PAID' | 'CANCELLED',
     public readonly createdAt: Date,
+    /** Id del registro en payments-service (si se creó el intento de pago) */
+    public readonly paymentId?: string | null,
   ) {}
 }
 

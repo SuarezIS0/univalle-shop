@@ -68,8 +68,33 @@ services:
     environment:
       PORT: 3003
       MONGO_URI: mongodb://mongo-orders:27017/orders-db
+      PAYMENTS_SERVICE_URL: http://payments-service:3004/api
     ports:
       - "3003:3003"
+
+  mongo-payments:
+    image: mongo:7
+    container_name: mongo-payments
+    restart: always
+    ports:
+      - "27020:27017"
+    environment:
+      MONGO_INITDB_DATABASE: payments-db
+    volumes:
+      - mongo_payments_data:/data/db
+
+  payments-service:
+    build:
+      context: ./payments-service/payments-service
+    container_name: payments-service
+    depends_on:
+      - mongo-payments
+    environment:
+      PORT: 3004
+      MONGO_URI: mongodb://mongo-payments:27017/payments-db
+      ORDERS_SERVICE_URL: http://orders-service:3003/api
+    ports:
+      - "3004:3004"
 
   api-gateway:
     build:
@@ -78,11 +103,14 @@ services:
     depends_on:
       - users-service
       - catalog-service
+      - orders-service
+      - payments-service
     environment:
       PORT: 3000
       USERS_SERVICE_URL: http://users-service:3001/api
       CATALOG_SERVICE_URL: http://catalog-service:3002/api
       ORDERS_SERVICE_URL: http://orders-service:3003/api
+      PAYMENTS_SERVICE_URL: http://payments-service:3004/api
     ports:
       - "3000:3000"
 
@@ -90,4 +118,5 @@ volumes:
   mongo_users_data:
   mongo_catalog_data:
   mongo_orders_data:
+  mongo_payments_data:
 

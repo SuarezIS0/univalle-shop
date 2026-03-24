@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Inject, Param, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Inject,
+  Param,
+  Patch,
+  Post,
+} from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
 
@@ -14,33 +23,49 @@ export class OrdersGatewayController {
   @Post('cart/items')
   async addToCart(@Body() body: any) {
     const url = `${this.ordersBaseUrl}/cart/items`;
-    const response$ = this.http.post(url, body);
-    const { data } = await firstValueFrom(response$);
+    const { data } = await firstValueFrom(this.http.post(url, body));
     return data;
   }
 
   @Get('cart/:userId')
   async getCart(@Param('userId') userId: string) {
     const url = `${this.ordersBaseUrl}/cart/${userId}`;
-    const response$ = this.http.get(url);
-    const { data } = await firstValueFrom(response$);
+    const { data } = await firstValueFrom(this.http.get(url));
+    return data;
+  }
+
+  @Delete('cart/:userId/items/:productId')
+  async removeFromCart(
+    @Param('userId') userId: string,
+    @Param('productId') productId: string,
+  ) {
+    const url = `${this.ordersBaseUrl}/cart/${userId}/items/${productId}`;
+    const { data } = await firstValueFrom(this.http.delete(url));
+    return data;
+  }
+
+  @Patch('cart/:userId/items/:productId')
+  async updateCartItem(
+    @Param('userId') userId: string,
+    @Param('productId') productId: string,
+    @Body() body: any,
+  ) {
+    const url = `${this.ordersBaseUrl}/cart/${userId}/items/${productId}`;
+    const { data } = await firstValueFrom(this.http.patch(url, body));
     return data;
   }
 
   @Post('orders/:userId/checkout')
   async checkout(@Param('userId') userId: string) {
     const url = `${this.ordersBaseUrl}/orders/${userId}/checkout`;
-    const response$ = this.http.post(url, {});
-    const { data } = await firstValueFrom(response$);
+    const { data } = await firstValueFrom(this.http.post(url, {}));
     return data;
   }
 
   @Get('orders/user/:userId')
   async listOrders(@Param('userId') userId: string) {
     const url = `${this.ordersBaseUrl}/orders/user/${userId}`;
-    const response$ = this.http.get(url);
-    const { data } = await firstValueFrom(response$);
+    const { data } = await firstValueFrom(this.http.get(url));
     return data;
   }
 }
-

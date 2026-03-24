@@ -4,6 +4,7 @@ import { UsersGatewayController } from './controllers/users-gateway.controller';
 import { AuthGatewayController } from './controllers/auth-gateway.controller';
 import { CatalogGatewayController } from './controllers/catalog-gateway.controller';
 import { OrdersGatewayController } from './controllers/orders-gateway.controller';
+import { PaymentsGatewayController } from './controllers/payments-gateway.controller';
 
 @Module({
   imports: [HttpModule],
@@ -12,6 +13,7 @@ import { OrdersGatewayController } from './controllers/orders-gateway.controller
     AuthGatewayController,
     CatalogGatewayController,
     OrdersGatewayController,
+    PaymentsGatewayController,
   ],
   providers: [],
 })

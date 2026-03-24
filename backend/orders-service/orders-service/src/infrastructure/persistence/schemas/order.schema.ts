@@ -35,6 +35,9 @@ export class OrderEntity {
 
   @Prop({ required: true })
   createdAt!: Date;
+
+  @Prop({ required: false })
+  paymentId?: string;
 }
 
 export const OrderSchema = SchemaFactory.createForClass(OrderEntity);

@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UniShop Univalle — Demo UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --uv: #e63946;
+        --uv-dark: #c5303c;
+        --uv-glow: rgba(230, 57, 70, 0.25);
+        --uv-subtle: rgba(230, 57, 70, 0.08);
+
+        --bg: #0a0a0a;
+        --bg-elevated: #111111;
+        --bg-card: rgba(255, 255, 255, 0.04);
+
+        --glass: rgba(255, 255, 255, 0.05);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --glass-hover: rgba(255, 255, 255, 0.08);
+        --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+        --text: #f5f5f7;
+        --text-secondary: #86868b;
+        --text-muted: #555;
+
+        --border: rgba(255, 255, 255, 0.06);
+        --radius: 20px;
+        --radius-sm: 14px;
+        --font: "Inter", system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--uv-glow);
+      }
+
+      .wrap {
+        width: min(1140px, 100% - 2.5rem);
+        margin: 0 auto;
+      }
+
+      /* ——— NAV ——— */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        height: 64px;
+        background: rgba(10, 10, 10, 0.75);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.1rem;
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .logo-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--uv);
+        box-shadow: 0 0 10px var(--uv-glow);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      /* ——— BUTTONS ——— */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        border: none;
+        border-radius: 980px;
+        padding: 0.6rem 1.2rem;
+        font-family: var(--font);
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.25s ease;
+      }
+
+      .btn-fill {
+        background: var(--uv);
+        color: #fff;
+        box-shadow: 0 0 20px var(--uv-glow);
+      }
+
+      .btn-fill:hover {
+        background: var(--uv-dark);
+        box-shadow: 0 0 30px rgba(230, 57, 70, 0.35);
+        transform: scale(1.03);
+      }
+
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .btn-lg {
+        padding: 0.85rem 1.8rem;
+        font-size: 1rem;
+      }
+
+      /* ——— GLASS CARD ——— */
+      .glass {
+        background: var(--glass);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius);
+        box-shadow: var(--glass-shadow);
+        transition: background 0.3s ease, border-color 0.3s ease,
+          transform 0.35s ease, box-shadow 0.35s ease;
+      }
+
+      .glass:hover {
+        background: var(--glass-hover);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+
+      /* ——— SCROLL REVEAL ——— */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+          transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ——— HERO ——— */
+      .hero {
+        padding: 80px 0 56px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -40%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(230, 57, 70, 0.08) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        position: relative;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: var(--uv-subtle);
+        color: var(--uv);
+        border: 1px solid rgba(230, 57, 70, 0.15);
+        border-radius: 980px;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin-bottom: 1.2rem;
+      }
+
+      .hero-badge span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--uv);
+        box-shadow: 0 0 8px var(--uv-glow);
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.12;
+        margin-bottom: 1rem;
+      }
+
+      .hero h1 em {
+        font-style: normal;
+        color: var(--uv);
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+        color: var(--text-secondary);
+        max-width: 48ch;
+        margin-bottom: 1.6rem;
+        line-height: 1.65;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+
+      .hero-visual {
+        position: relative;
+      }
+
+      .hero-img {
+        width: 100%;
+        border-radius: var(--radius);
+        object-fit: cover;
+        aspect-ratio: 4/3;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-float {
+        position: absolute;
+        bottom: -18px;
+        left: -18px;
+        padding: 0.85rem 1.1rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text);
+      }
+
+      .hero-float-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #30d158;
+        box-shadow: 0 0 8px rgba(48, 209, 88, 0.4);
+      }
+
+      /* ——— DIVIDER ——— */
+      .divider {
+        height: 1px;
+        background: var(--border);
+        margin: 0;
+        border: none;
+      }
+
+      /* ——— SECTIONS ——— */
+      .section {
+        padding: 64px 0;
+      }
+
+      .section-header {
+        margin-bottom: 2rem;
+      }
+
+      .section-header h2 {
+        font-size: clamp(1.5rem, 3vw, 1.9rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.35rem;
+      }
+
+      .section-header p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+
+      .section-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .link-arrow {
+        color: var(--uv);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        transition: gap 0.2s;
+      }
+
+      .link-arrow:hover {
+        gap: 0.6rem;
+      }
+
+      /* ——— GRIDS ——— */
+      .grid {
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .g4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .g3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      /* ——— CATEGORIES ——— */
+      .cat {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 170px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cat:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+      }
+
+      .cat::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius);
+        background: linear-gradient(
+          135deg,
+          rgba(230, 57, 70, 0.06) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .cat:hover::after {
+        opacity: 1;
+      }
+
+      .cat h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .cat-sub {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+      }
+
+      .cat-count {
+        display: inline-block;
+        margin-top: auto;
+        padding-top: 0.8rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--uv);
+      }
+
+      /* ——— PRODUCT CARDS ——— */
+      .prod {
+        padding: 0.7rem;
+      }
+
+      .prod:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
+      }
+
+      .prod-img-wrap {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-sm);
+        margin-bottom: 0.8rem;
+      }
+
+      .prod-img-wrap img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+
+      .prod:hover .prod-img-wrap img {
+        transform: scale(1.05);
+      }
+
+      .prod-body {
+        padding: 0 0.3rem 0.3rem;
+      }
+
+      .prod-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 0.15rem;
+      }
+
+      .prod-cat {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+      }
+
+      .prod-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .prod-price {
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+
+      .btn-add {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: none;
+        background: var(--uv);
+        color: #fff;
+        font-size: 1.3rem;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        line-height: 1;
+        transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 0 12px var(--uv-glow);
+      }
+
+      .btn-add:hover {
+        background: var(--uv-dark);
+        transform: scale(1.12);
+        box-shadow: 0 0 20px rgba(230, 57, 70, 0.4);
+      }
+
+      /* ——— BENEFITS ——— */
+      .benefit {
+        padding: 1.8rem;
+        text-align: center;
+      }
+
+      .benefit:hover {
+        transform: translateY(-3px);
+      }
+
+      .benefit-icon {
+        width: 52px;
+        height: 52px;
+        margin: 0 auto 1rem;
+        border-radius: 14px;
+        background: var(--uv-subtle);
+        border: 1px solid rgba(230, 57, 70, 0.1);
+        display: grid;
+        place-items: center;
+        font-size: 1.3rem;
+      }
+
+      .benefit h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+      }
+
+      .benefit p {
+        font-size: 0.87rem;
+        color: var(--text-secondary);
+        max-width: 28ch;
+        margin: 0 auto;
+      }
+
+      /* ——— TESTIMONIALS ——— */
+      .test {
+        padding: 1.8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .test:hover {
+        transform: translateY(-3px);
+      }
+
+      .test blockquote {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        line-height: 1.65;
+        font-style: italic;
+      }
+
+      .test-author {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .test-stars {
+        color: #ff9f0a;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+      }
+
+      /* ——— CTA ——— */
+      .cta-section {
+        padding: 64px 0;
+      }
+
+      .cta-card {
+        padding: 3.5rem 2.5rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+            135deg,
+            rgba(230, 57, 70, 0.06) 0%,
+            rgba(255, 255, 255, 0.02) 100%
+          );
+        border: 1px solid rgba(230, 57, 70, 0.1);
+      }
+
+      .cta-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -20%;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(230, 57, 70, 0.08) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .cta-card h2 {
+        font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.6rem;
+        position: relative;
+      }
+
+      .cta-card p {
+        color: var(--text-secondary);
+        max-width: 44ch;
+        margin: 0 auto 1.5rem;
+        position: relative;
+      }
+
+      .cta-actions {
+        display: flex;
+        gap: 0.6rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+      }
+
+      /* ——— FOOTER ——— */
+      .footer {
+        background: var(--bg-elevated);
+        border-top: 1px solid var(--border);
+        padding: 2.5rem 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .footer-brand {
+        font-weight: 700;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .footer-brand-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--uv);
+        box-shadow: 0 0 8px var(--uv-glow);
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-size: 0.82rem;
+        transition: color 0.2s;
+      }
+
+      .footer-links a:hover {
+        color: var(--text);
+      }
+
+      .footer small {
+        display: block;
+        text-align: center;
+        margin-top: 1.5rem;
+        color: var(--text-muted);
+        font-size: 0.75rem;
+      }
+
+      /* ——— RESPONSIVE ——— */
+      @media (max-width: 960px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .hero-actions {
+          justify-content: center;
+        }
+        .hero-float {
+          left: auto;
+          right: 12px;
+          bottom: 12px;
+        }
+        .g4 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav-links {
+          display: none;
+        }
+        .g4,
+        .g3 {
+          grid-template-columns: 1fr;
+        }
+        .footer-inner {
+          flex-direction: column;
+          text-align: center;
+        }
+        .footer-links {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ——— NAV ——— -->
+    <nav class="nav">
+      <div class="wrap nav-inner">
+        <a href="#" class="logo">
+          <span class="logo-dot"></span>
+          UniShop Univalle
+        </a>
+        <div class="nav-links">
+          <a href="#categorias">Categorías</a>
+          <a href="#productos">Productos</a>
+          <a href="#beneficios">Beneficios</a>
+          <a href="#opiniones">Opiniones</a>
+        </div>
+        <div class="nav-actions">
+          <a href="#" class="btn btn-ghost">Entrar</a>
+          <a href="#" class="btn btn-fill">Registrarse</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ——— HERO ——— -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="reveal">
+            <div class="hero-badge">
+              <span></span>
+              Solo @correounivalle.edu.co
+            </div>
+            <h1>La tienda oficial de la comunidad <em>Univalle</em></h1>
+            <p>
+              Productos institucionales, pedidos trazables y una experiencia
+              de compra diseñada exclusivamente para estudiantes, docentes y
+              administrativos de la Universidad del Valle.
+            </p>
+            <div class="hero-actions">
+              <a href="#productos" class="btn btn-fill btn-lg"
+                >Explorar tienda →</a
+              >
+              <a href="#beneficios" class="btn btn-ghost btn-lg"
+                >¿Cómo funciona?</a
+              >
+            </div>
+          </div>
+          <div class="hero-visual reveal" style="transition-delay: 0.12s">
+            <img
+              class="hero-img"
+              src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200&auto=format&fit=crop"
+              alt="Campus universitario"
+            />
+            <div class="glass hero-float">
+              <span class="hero-float-dot"></span>
+              Catálogo activo · 4 microservicios
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider wrap" />
+
+      <!-- ——— CATEGORÍAS ——— -->
+      <section class="section" id="categorias">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <h2>Categorías</h2>
+            <p>Todo lo que necesitas para tu vida universitaria.</p>
+          </div>
+          <div class="grid g4">
+            <article class="glass cat reveal" style="transition-delay: 0s">
+              <div>
+                <h3>Ropa institucional</h3>
+                <span class="cat-sub">Sudaderas, camisetas, chaquetas</span>
+              </div>
+              <span class="cat-count">→ Ver productos</span>
+            </article>
+            <article class="glass cat reveal" style="transition-delay: 0.08s">
+              <div>
+                <h3>Accesorios</h3>
+                <span class="cat-sub">Gorras, tulas, mugs, termos</span>
+              </div>
+              <span class="cat-count">→ Ver productos</span>
+            </article>
+            <article class="glass cat reveal" style="transition-delay: 0.16s">
+              <div>
+                <h3>Papelería</h3>
+                <span class="cat-sub">Agendas, cuadernos, kits</span>
+              </div>
+              <span class="cat-count">→ Ver productos</span>
+            </article>
+            <article class="glass cat reveal" style="transition-delay: 0.24s">
+              <div>
+                <h3>Tecnología</h3>
+                <span class="cat-sub">USB, audífonos, cargadores</span>
+              </div>
+              <span class="cat-count">→ Ver productos</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider wrap" />
+
+      <!-- ——— PRODUCTOS ——— -->
+      <section class="section" id="productos">
+        <div class="wrap">
+          <div class="section-header section-header-row reveal">
+            <div>
+              <h2>Productos destacados</h2>
+              <p>Lo más reciente del catálogo institucional.</p>
+            </div>
+            <a href="#" class="link-arrow">Ver todos →</a>
+          </div>
+          <div class="grid g4">
+            <article class="glass prod reveal" style="transition-delay: 0s">
+              <div class="prod-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=900&auto=format&fit=crop"
+                  alt="Hoodie"
+                />
+              </div>
+              <div class="prod-body">
+                <div class="prod-name">Hoodie Univalle</div>
+                <div class="prod-cat">Ropa institucional</div>
+                <div class="prod-row">
+                  <span class="prod-price">$129.900</span>
+                  <button class="btn-add" title="Agregar al carrito">+</button>
+                </div>
+              </div>
+            </article>
+            <article class="glass prod reveal" style="transition-delay: 0.08s">
+              <div class="prod-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?q=80&w=900&auto=format&fit=crop"
+                  alt="Mug"
+                />
+              </div>
+              <div class="prod-body">
+                <div class="prod-name">Mug institucional</div>
+                <div class="prod-cat">Accesorios</div>
+                <div class="prod-row">
+                  <span class="prod-price">$34.900</span>
+                  <button class="btn-add" title="Agregar al carrito">+</button>
+                </div>
+              </div>
+            </article>
+            <article class="glass prod reveal" style="transition-delay: 0.16s">
+              <div class="prod-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1531346878377-a5be20888e57?q=80&w=900&auto=format&fit=crop"
+                  alt="Agenda"
+                />
+              </div>
+              <div class="prod-body">
+                <div class="prod-name">Agenda académica 2026</div>
+                <div class="prod-cat">Papelería</div>
+                <div class="prod-row">
+                  <span class="prod-price">$24.900</span>
+                  <button class="btn-add" title="Agregar al carrito">+</button>
+                </div>
+              </div>
+            </article>
+            <article class="glass prod reveal" style="transition-delay: 0.24s">
+              <div class="prod-img-wrap">
+                <img
+                  src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=900&auto=format&fit=crop"
+                  alt="Morral"
+                />
+              </div>
+              <div class="prod-body">
+                <div class="prod-name">Morral oficial UV</div>
+                <div class="prod-cat">Accesorios</div>
+                <div class="prod-row">
+                  <span class="prod-price">$169.900</span>
+                  <button class="btn-add" title="Agregar al carrito">+</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider wrap" />
+
+      <!-- ——— BENEFICIOS ——— -->
+      <section class="section" id="beneficios">
+        <div class="wrap">
+          <div class="section-header reveal" style="text-align: center">
+            <h2>¿Por qué UniShop?</h2>
+            <p>Diseñada para la comunidad académica con tecnología moderna.</p>
+          </div>
+          <div class="grid g4">
+            <article class="glass benefit reveal" style="transition-delay: 0s">
+              <div class="benefit-icon">🔒</div>
+              <h3>Acceso verificado</h3>
+              <p>Solo personas vinculadas a la Universidad del Valle.</p>
+            </article>
+            <article
+              class="glass benefit reveal"
+              style="transition-delay: 0.08s"
+            >
+              <div class="benefit-icon">🛒</div>
+              <h3>Compra integrada</h3>
+              <p>Carrito, pedidos y pagos en un flujo claro y rápido.</p>
+            </article>
+            <article
+              class="glass benefit reveal"
+              style="transition-delay: 0.16s"
+            >
+              <div class="benefit-icon">📦</div>
+              <h3>Historial completo</h3>
+              <p>Revisa tus pedidos, estados y detalles desde tu cuenta.</p>
+            </article>
+            <article
+              class="glass benefit reveal"
+              style="transition-delay: 0.24s"
+            >
+              <div class="benefit-icon">⚡</div>
+              <h3>Arquitectura moderna</h3>
+              <p>
+                4 microservicios + gateway + React para un rendimiento óptimo.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider wrap" />
+
+      <!-- ——— TESTIMONIOS ——— -->
+      <section class="section" id="opiniones">
+        <div class="wrap">
+          <div class="section-header reveal" style="text-align: center">
+            <h2>Lo que dicen los usuarios</h2>
+            <p>Experiencias reales de la comunidad Univalle.</p>
+          </div>
+          <div class="grid g3">
+            <article class="glass test reveal" style="transition-delay: 0s">
+              <span class="test-stars">★★★★★</span>
+              <blockquote>
+                "La interfaz se siente limpia y profesional. Compré mi hoodie
+                institucional en menos de dos minutos."
+              </blockquote>
+              <span class="test-author"
+                >— Estudiante de Ingeniería de Sistemas</span
+              >
+            </article>
+            <article class="glass test reveal" style="transition-delay: 0.1s">
+              <span class="test-stars">★★★★★</span>
+              <blockquote>
+                "Me gusta que sea exclusiva para la comunidad. El diseño es
+                moderno y la navegación muy intuitiva."
+              </blockquote>
+              <span class="test-author">— Docente de Matemáticas</span>
+            </article>
+            <article class="glass test reveal" style="transition-delay: 0.2s">
+              <span class="test-stars">★★★★☆</span>
+              <blockquote>
+                "Desde el registro hasta el pedido confirmado, todo funciona sin
+                complicaciones. Muy bien logrado."
+              </blockquote>
+              <span class="test-author">— Administrativo</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ——— CTA ——— -->
+      <section class="cta-section">
+        <div class="wrap">
+          <div class="glass cta-card reveal">
+            <h2>¿Listo para explorar la tienda?</h2>
+            <p>
+              Regístrate con tu correo institucional y accede al catálogo
+              completo de productos Univalle.
+            </p>
+            <div class="cta-actions">
+              <a href="#" class="btn btn-fill btn-lg">Crear cuenta</a>
+              <a href="#" class="btn btn-ghost btn-lg">Iniciar sesión</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ——— FOOTER ——— -->
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-inner">
+          <span class="footer-brand">
+            <span class="footer-brand-dot"></span>
+            UniShop Univalle
+          </span>
+          <div class="footer-links">
+            <a href="#">Catálogo</a>
+            <a href="#">Mi cuenta</a>
+            <a href="#">Carrito</a>
+            <a href="#">Registro</a>
+          </div>
+        </div>
+        <small>
+          © 2026 UniShop — Universidad del Valle · Proyecto académico ·
+          Desarrollo de Software 3
+        </small>
+      </div>
+    </footer>
+
+    <!-- ——— SCROLL REVEAL ——— -->
+    <script>
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              obs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+    </script>
+  </body>
+</html>

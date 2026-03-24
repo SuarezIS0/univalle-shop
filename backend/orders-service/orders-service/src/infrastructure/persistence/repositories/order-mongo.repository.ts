@@ -17,6 +17,11 @@ export class OrderMongoRepository implements OrderRepositoryPort {
     return docs.map((d) => this.toDomain(d));
   }
 
+  async findById(orderId: string): Promise<Order | null> {
+    const doc = await this.orderModel.findOne({ id: orderId }).exec();
+    return doc ? this.toDomain(doc) : null;
+  }
+
   async save(order: Order): Promise<Order> {
     await this.orderModel.updateOne(
       { id: order.id },
@@ -31,10 +36,24 @@ export class OrderMongoRepository implements OrderRepositoryPort {
         total: order.total,
         status: order.status,
         createdAt: order.createdAt,
+        ...(order.paymentId != null && order.paymentId !== ''
+          ? { paymentId: order.paymentId }
+          : {}),
       },
       { upsert: true },
     );
     return order;
+  }
+
+  async updateStatus(
+    orderId: string,
+    status: Order['status'],
+  ): Promise<Order | null> {
+    const doc = await this.orderModel.findOne({ id: orderId }).exec();
+    if (!doc) return null;
+    doc.status = status;
+    await doc.save();
+    return this.toDomain(doc);
   }
 
   private toDomain(doc: OrderDocument): Order {
@@ -48,6 +67,7 @@ export class OrderMongoRepository implements OrderRepositoryPort {
       doc.total,
       doc.status as any,
       doc.createdAt,
+      doc.paymentId ?? null,
     );
   }
 }

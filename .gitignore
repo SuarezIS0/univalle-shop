@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+build/
+*.tsbuildinfo
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Frontend (Vite)
+frontend/shell/dist/
+*.local
+
+# Optional: zip duplicado de documentación (quita el comentario si quieres versionarlo)
+# DOCUMENTACION.zip
