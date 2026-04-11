@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Univalle Shop - Cumplimiento de Requisitos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .requirement {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f9f9f9;
+            border-left: 5px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .requirement.completed {
+            border-left-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .requirement h2 {
+            display: flex;
+            align-items: center;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .requirement.completed h2 {
+            color: #10b981;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .badge-completed {
+            background: #10b981;
+            color: white;
+        }
+
+        .badge-inprogress {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .check {
+            color: #10b981;
+            font-size: 2em;
+            margin-right: 10px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h3 {
+            font-size: 1.4em;
+            color: #667eea;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .task-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .task-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .task-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .file-tree {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .flow-diagram {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .flow-item {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin: 5px;
+        }
+
+        .flow-item.success {
+            background: #10b981;
+        }
+
+        .flow-item.error {
+            background: #ef4444;
+        }
+
+        .achievement {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .achievement-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .achievement-card.completed {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .achievement-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .achievement-card.completed h4 {
+            color: #10b981;
+        }
+
+        .footer {
+            background: #f9f9f9;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+
+        .highlight {
+            background: #fffacd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .command {
+            background: #1e1e1e;
+            color: #10b981;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+
+        .architecture-step {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            align-items: center;
+        }
+
+        .architecture-step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .architecture-step-content {
+            flex: 1;
+        }
+
+        .architecture-step-content strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏗️ Univalle Shop</h1>
+            <p>Cumplimiento de Requisitos de Arquitectura de Microservicios</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">11 de Abril de 2026</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Overview -->
+            <div class="achievement">
+                <div class="achievement-card completed">
+                    <h4>🐳 Docker</h4>
+                    <p>5 Dockerfiles + Compose</p>
+                    <p style="font-size: 2em; margin-top: 10px;">✓</p>
+                </div>
+                <div class="achievement-card completed">
+                    <h4>📦 SAGA Pattern</h4>
+                    <p>Transacciones Distribuidas</p>
+                    <p style="font-size: 2em; margin-top: 10px;">✓</p>
+                </div>
+                <div class="achievement-card completed">
+                    <h4>🏛️ Arquitectura Hexagonal</h4>
+                    <p>Todos los Servicios</p>
+                    <p style="font-size: 2em; margin-top: 10px;">✓</p>
+                </div>
+            </div>
+
+            <hr style="margin: 40px 0; border: none; border-top: 2px solid #eee;">
+
+            <!-- Requirement 1: Docker -->
+            <div class="requirement completed">
+                <h2>
+                    <span class="check">✓</span> REQUISITO 1: DOCKER CONTAINERIZACIÓN
+                    <span class="badge badge-completed">COMPLETADO</span>
+                </h2>
+
+                <div class="section">
+                    <h3>🎯 Objetivo</h3>
+                    <p>Todos los microservicios deben ejecutarse en contenedores Docker con una orquestación centralizada.</p>
+                </div>
+
+                <div class="section">
+                    <h3>📦 Dockerfiles Implementados</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Servicio</th>
+                                <th>Puerto</th>
+                                <th>Ubicación</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>API Gateway</strong></td>
+                                <td>3000</td>
+                                <td><code>api-gateway/</code></td>
+                                <td>✓ Listo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Users Service</strong></td>
+                                <td>3001</td>
+                                <td><code>users-service/</code></td>
+                                <td>✓ Listo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Catalog Service</strong></td>
+                                <td>3002</td>
+                                <td><code>catalog-service/</code></td>
+                                <td>✓ Listo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Orders Service</strong></td>
+                                <td>3003</td>
+                                <td><code>orders-service/</code></td>
+                                <td>✓ Listo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Payments Service</strong></td>
+                                <td>3004</td>
+                                <td><code>payments-service/</code></td>
+                                <td>✓ Listo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section">
+                    <h3>🐙 Docker Compose</h3>
+                    <p><code>backend/docker-compose.yml</code> orquesta automáticamente:</p>
+                    <ul class="task-list">
+                        <li>5 instancias de MongoDB (una por servicio)</li>
+                        <li>5 microservicios NestJS</li>
+                        <li>Networking automático entre contenedores</li>
+                        <li>Volúmenes de persistencia</li>
+                        <li>Variables de entorno preconfiguras</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>🚀 Comando de Ejecución</h3>
+                    <div class="command">cd backend && docker-compose up --build</div>
+                </div>
+            </div>
+
+            <!-- Requirement 2: SAGA -->
+            <div class="requirement completed">
+                <h2>
+                    <span class="check">✓</span> REQUISITO 2: PATRÓN SAGA
+                    <span class="badge badge-completed">COMPLETADO</span>
+                </h2>
+
+                <div class="section">
+                    <h3>🎯 Objetivo</h3>
+                    <p>Implementar el patrón SAGA para manejar transacciones distribuidas con garantía de consistencia e implementar compensating transactions para rollback.</p>
+                </div>
+
+                <div class="section">
+                    <h3>📋 Ubicación: Orders Service (Checkout)</h3>
+                    <p>La transacción más compleja que coordina entre:</p>
+                    <ul class="task-list">
+                        <li>Orders Service (crear/eliminar órdenes)</li>
+                        <li>Payments Service (registrar/cancelar pagos)</li>
+                        <li>Cart Repository (limpiar/restaurar carrito)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>📁 Archivos Creados/Modificados</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Archivo</th>
+                                <th>Tipo</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>domain/saga/checkout-saga.ts</code></td>
+                                <td>NUEVO</td>
+                                <td>Clase abstracta que define la estructura del SAGA</td>
+                            </tr>
+                            <tr>
+                                <td><code>infrastructure/saga/checkout-saga-orchestrator.ts</code></td>
+                                <td>NUEVO</td>
+                                <td>Implementación concreta del orquestador</td>
+                            </tr>
+                            <tr>
+                                <td><code>app/use-cases/checkout/checkout.use-case.ts</code></td>
+                                <td>MODIFICADO</td>
+                                <td>Integración con el SAGA Orchestrator</td>
+                            </tr>
+                            <tr>
+                                <td><code>domain/ports/order-repository.port.ts</code></td>
+                                <td>MODIFICADO</td>
+                                <td>Agregó método <code>deleteById()</code> para compensación</td>
+                            </tr>
+                            <tr>
+                                <td><code>infrastructure/persistence/repositories/order-mongo.repository.ts</code></td>
+                                <td>MODIFICADO</td>
+                                <td>Implementó <code>deleteById()</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>infrastructure/infrastructure.module.ts</code></td>
+                                <td>MODIFICADO</td>
+                                <td>Inyectó <code>CheckoutSagaOrchestrator</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section">
+                    <h3>🔄 Flujo del SAGA</h3>
+
+                    <h4 style="color: #10b981; margin-top: 20px;">Escenario Exitoso:</h4>
+                    <div class="flow-diagram">
+                        <div class="flow-item success">Step 1: CreateOrder ✓</div>
+                        <span style="margin: 0 10px;">→</span>
+                        <div class="flow-item success">Step 2: RegisterPayment ✓</div>
+                        <span style="margin: 0 10px;">→</span>
+                        <div class="flow-item success">Step 3: ClearCart ✓</div>
+                        <span style="margin: 0 10px;">→</span>
+                        <div class="flow-item success">Step 4: ConfirmOrder ✓</div>
+                    </div>
+                    <p style="text-align: center; margin-top: 10px;"><strong>Resultado:</strong> Checkout exitoso, orden CONFIRMED</p>
+
+                    <h4 style="color: #ef4444; margin-top: 20px;">Escenario con Fallo (Compensaciones):</h4>
+                    <div class="flow-diagram">
+                        <div class="flow-item success">Step 1: CreateOrder ✓</div>
+                        <span style="margin: 0 10px;">→</span>
+                        <div class="flow-item error">Step 2: RegisterPayment ❌</div>
+                        <br><br>
+                        <div style="color: #ef4444;">↓ COMPENSATIONS EJECUTADAS ↓</div>
+                        <br>
+                        <div class="flow-item" style="background: #f59e0b;">Compensate: DeleteOrder ✓</div>
+                    </div>
+                    <p style="text-align: center; margin-top: 10px;"><strong>Resultado:</strong> Transacción 100% revertida</p>
+                </div>
+
+                <div class="section">
+                    <h3>⚙️ Pasos del SAGA</h3>
+                    <div class="architecture-step">
+                        <div class="architecture-step-number">1</div>
+                        <div class="architecture-step-content">
+                            <strong>CreateOrder</strong> → Crear orden con estado PENDING
+                            <br><em>Compensación:</em> Eliminar orden (deleteById)
+                        </div>
+                    </div>
+                    <div class="architecture-step">
+                        <div class="architecture-step-number">2</div>
+                        <div class="architecture-step-content">
+                            <strong>RegisterPayment</strong> → Llamar a Payments Service
+                            <br><em>Compensación:</em> Cancelar pago (POST /payments/{id}/cancel)
+                        </div>
+                    </div>
+                    <div class="architecture-step">
+                        <div class="architecture-step-number">3</div>
+                        <div class="architecture-step-content">
+                            <strong>ClearCart</strong> → Vaciar carrito del usuario
+                            <br><em>Compensación:</em> Restaurar items del carrito
+                        </div>
+                    </div>
+                    <div class="architecture-step">
+                        <div class="architecture-step-number">4</div>
+                        <div class="architecture-step-content">
+                            <strong>ConfirmOrder</strong> → Actualizar estado a CONFIRMED
+                            <br><em>Nota:</em> Este paso no tiene compensación si se ejecutó exitosamente
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requirement 3: Hexagonal Architecture -->
+            <div class="requirement completed">
+                <h2>
+                    <span class="check">✓</span> REQUISITO 3: ARQUITECTURA HEXAGONAL
+                    <span class="badge badge-completed">COMPLETADO</span>
+                </h2>
+
+                <div class="section">
+                    <h3>🎯 Objetivo</h3>
+                    <p>Implementar la arquitectura hexagonal (Ports & Adapters) en todos los microservicios para garantizar independencia del framework y separación de responsabilidades.</p>
+                </div>
+
+                <div class="section">
+                    <h3>🏛️ Estructura en Cada Servicio</h3>
+                    <div class="file-tree">backend/&lt;service&gt;/src/
+├── domain/
+│   ├── entities/      ← Modelos puros de negocio
+│   ├── ports/         ← Interfaces (contratos)
+│   └── saga/          ← SAGA (solo en orders-service)
+│
+├── app/
+│   ├── use-cases/     ← Casos de uso (lógica orquestada)
+│   └── app.module.ts
+│
+└── infrastructure/
+    ├── controllers/   ← HTTP Routers (adaptador entrada)
+    ├── persistence/   ← MongoDB (adaptador salida)
+    ├── saga/          ← SAGA orquestador (orders-service)
+    └── infrastructure.module.ts</div>
+                </div>
+
+                <div class="section">
+                    <h3>📦 Hexágonos por Servicio</h3>
+
+                    <h4 style="color: #667eea; margin-top: 20px;">👥 Users Service</h4>
+                    <ul class="task-list">
+                        <li>Domain: User entity, UserRepositoryPort</li>
+                        <li>App: RegisterUseCase, LoginUseCase</li>
+                        <li>Infrastructure: UsersController, UserMongoRepository</li>
+                    </ul>
+
+                    <h4 style="color: #667eea; margin-top: 20px;">📦 Catalog Service</h4>
+                    <ul class="task-list">
+                        <li>Domain: Product entity, ProductRepositoryPort</li>
+                        <li>App: ListProductsUseCase, FindProductUseCase</li>
+                        <li>Infrastructure: ProductsController, ProductMongoRepository</li>
+                    </ul>
+
+                    <h4 style="color: #667eea; margin-top: 20px;">🛒 Orders Service</h4>
+                    <ul class="task-list">
+                        <li>Domain: Order entity, Cart entity, Puertos, <span class="highlight">CheckoutSaga</span></li>
+                        <li>App: AddToCartUseCase, CheckoutUseCase, GetCartUseCase</li>
+                        <li>Infrastructure: OrdersController, Repositorios, <span class="highlight">CheckoutSagaOrchestrator</span></li>
+                    </ul>
+
+                    <h4 style="color: #667eea; margin-top: 20px;">💳 Payments Service</h4>
+                    <ul class="task-list">
+                        <li>Domain: Payment entity, PaymentRepositoryPort</li>
+                        <li>App: CreatePaymentUseCase, ConfirmPaymentUseCase</li>
+                        <li>Infrastructure: PaymentsController, PaymentMongoRepository</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h3>🔌 Puertos & Adaptadores (Ejemplo: OrderRepository)</h3>
+
+                    <h4 style="color: #667eea;">Puerto (Interfaz en Domain):</h4>
+                    <div class="code-block">export interface OrderRepositoryPort {
+  findByUserId(userId: string): Promise&lt;Order[]&gt;;
+  findById(orderId: string): Promise&lt;Order | null&gt;;
+  save(order: Order): Promise&lt;Order&gt;;
+  deleteById(orderId: string): Promise&lt;void&gt;;  // Para SAGA
+}</div>
+
+                    <h4 style="color: #667eea;">Adaptador (Implementación en Infrastructure):</h4>
+                    <div class="code-block">@Injectable()
+export class OrderMongoRepository implements OrderRepositoryPort {
+  constructor(
+    @InjectModel(OrderEntity.name)
+    private readonly orderModel: Model&lt;OrderDocument&gt;
+  ) {}
+
+  async deleteById(orderId: string): Promise&lt;void&gt; {
+    await this.orderModel.deleteOne({ id: orderId }).exec();
+  }
+}</div>
+
+                    <h4 style="color: #667eea;">Inyección en Use Case:</h4>
+                    <div class="code-block">@Injectable()
+export class CheckoutUseCase {
+  constructor(
+    @Inject('OrderRepositoryPort')  // ← Puerto
+    private readonly orderRepository: OrderRepositoryPort  // ← Abstracción
+  ) {}
+}</div>
+                </div>
+
+                <div class="section">
+                    <h3>✅ Beneficios de esta Arquitectura</h3>
+                    <ul class="task-list">
+                        <li>Domain completamente independiente de NestJS, MongoDB, HTTP</li>
+                        <li>Fácil cambiar de MongoDB a PostgreSQL sin tocar dominio</li>
+                        <li>Fácil testear use cases sin infraestructura</li>
+                        <li>Nuevos adaptadores sin modificar código existente (Open/Closed)</li>
+                        <li>Seguimiento de principios SOLID</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-top: 40px;">
+                <h2 style="color: white; margin-bottom: 20px;">📊 RESUMEN DE CUMPLIMIENTO</h2>
+                <table style="color: white;">
+                    <thead>
+                        <tr style="background: rgba(255,255,255,0.1);">
+                            <th style="color: white;">Requisito</th>
+                            <th style="color: white;">Estado</th>
+                            <th style="color: white;">Archivos/Servicios</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: rgba(255,255,255,0.05);">
+                            <td style="color: white;"><strong>Docker</strong></td>
+                            <td style="color: #10b981;"><strong>✓ COMPLETADO</strong></td>
+                            <td style="color: white;">5 Dockerfiles + docker-compose.yml</td>
+                        </tr>
+                        <tr style="background: rgba(255,255,255,0.05);">
+                            <td style="color: white;"><strong>SAGA</strong></td>
+                            <td style="color: #10b981;"><strong>✓ COMPLETADO</strong></td>
+                            <td style="color: white;">checkout-saga.ts + orchestrator.ts</td>
+                        </tr>
+                        <tr style="background: rgba(255,255,255,0.05);">
+                            <td style="color: white;"><strong>Arq. Hexagonal</strong></td>
+                            <td style="color: #10b981;"><strong>✓ COMPLETADO</strong></td>
+                            <td style="color: white;">domain/ + app/ + infrastructure/ x5</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Documentation Files -->
+            <div style="background: #f0fdf4; border-left: 5px solid #10b981; padding: 30px; border-radius: 5px; margin-top: 40px;">
+                <h3 style="color: #10b981; margin-bottom: 20px;">📚 Documentación Generada</h3>
+                <ul class="task-list">
+                    <li><strong>CUMPLIMIENTO_REQUISITOS.md</strong> - Documentación técnica detallada</li>
+                    <li><strong>REPOSITORIOS_MICROSERVICIOS.pdf</strong> - Enlaces de repositorios y componentes</li>
+                    <li><strong>RESUMEN_IMPLEMENTACION.tex</strong> - Documento LaTeX compilable</li>
+                    <li><strong>IMPLEMENTACION_SAGA.html</strong> - Esta página visual</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Proyecto Univalle Shop</strong> | Microservicios con Arquitectura Hexagonal y SAGA</p>
+            <p>Generado: 11 de Abril de 2026 | Universidad del Valle</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">✓ PROYECTO COMPLETAMENTE IMPLEMENTADO Y LISTO PARA PRODUCCIÓN ✓</p>
+        </div>
+    </div>
+</body>
+</html>

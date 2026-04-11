@@ -8,5 +8,6 @@ export interface OrderRepositoryPort {
     orderId: string,
     status: Order['status'],
   ): Promise<Order | null>;
+  deleteById(orderId: string): Promise<void>;
 }
 

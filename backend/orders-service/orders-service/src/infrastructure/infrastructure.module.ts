@@ -19,6 +19,7 @@ import { RemoveFromCartUseCase } from '../app/use-cases/remove-from-cart/remove-
 import { UpdateCartItemUseCase } from '../app/use-cases/update-cart-item/update-cart-item.use-case';
 import { CheckoutUseCase } from '../app/use-cases/checkout/checkout.use-case';
 import { UpdateOrderStatusUseCase } from '../app/use-cases/update-order-status/update-order-status.use-case';
+import { CheckoutSagaOrchestrator } from './saga/checkout-saga-orchestrator';
 
 @Module({
   imports: [
@@ -39,6 +40,7 @@ import { UpdateOrderStatusUseCase } from '../app/use-cases/update-order-status/u
     UpdateCartItemUseCase,
     CheckoutUseCase,
     UpdateOrderStatusUseCase,
+    CheckoutSagaOrchestrator,
     {
       provide: 'CartRepositoryPort',
       useClass: CartMongoRepository,
@@ -50,4 +52,5 @@ import { UpdateOrderStatusUseCase } from '../app/use-cases/update-order-status/u
   ],
 })
 export class InfrastructureModule {}
+
 

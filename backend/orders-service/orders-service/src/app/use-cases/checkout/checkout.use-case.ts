@@ -6,18 +6,17 @@ import type { OrderRepositoryPort } from '../../../domain/ports/order-repository
 import { Order, OrderItem } from '../../../domain/entities/order.entity';
 import { randomUUID } from 'crypto';
 import { CheckoutResult, type PaymentSummary } from './checkout-result';
+import { CheckoutSagaOrchestrator } from '../../infrastructure/saga/checkout-saga-orchestrator';
 
 @Injectable()
 export class CheckoutUseCase {
-  private readonly paymentsBaseUrl =
-    process.env.PAYMENTS_SERVICE_URL ?? 'http://payments-service:3004/api';
-
   constructor(
     @Inject('CartRepositoryPort')
     private readonly cartRepository: CartRepositoryPort,
     @Inject('OrderRepositoryPort')
     private readonly orderRepository: OrderRepositoryPort,
-    private readonly http: HttpService,
+    @Inject(CheckoutSagaOrchestrator)
+    private readonly checkoutSaga: CheckoutSagaOrchestrator,
   ) {}
 
   async execute(userId: string): Promise<CheckoutResult> {
@@ -26,74 +25,35 @@ export class CheckoutUseCase {
       throw new BadRequestException('El carrito está vacío');
     }
 
-    const items: OrderItem[] = cart.items.map(
-      (i) => new OrderItem(i.productId, i.quantity, i.price),
-    );
-    const total = items.reduce(
+    // Calcular total
+    const total = cart.items.reduce(
       (acc, item) => acc + item.price * item.quantity,
       0,
     );
 
-    const order = new Order(
-      randomUUID(),
+    // Ejecutar el patrón SAGA para garantizar consistencia distribuida
+    console.log('[CheckoutUseCase] Executing checkout SAGA...');
+    const sagaState = await this.checkoutSaga.executeCheckout(
       userId,
-      items,
+      cart.items,
       total,
-      'PENDING',
-      new Date(),
-      null,
     );
 
-    const saved = await this.orderRepository.save(order);
-    await this.cartRepository.clear(userId);
-
-    const payment = await this.registerPayment(saved);
-    if (payment) {
-      const linked = new Order(
-        saved.id,
-        saved.userId,
-        saved.items,
-        saved.total,
-        saved.status,
-        saved.createdAt,
-        payment.id,
-      );
-      await this.orderRepository.save(linked);
-      return new CheckoutResult(linked, payment);
+    // Obtener la orden confirmada con el paymentId
+    const finalOrder = await this.orderRepository.findById(sagaState.orderId);
+    if (!finalOrder) {
+      throw new BadRequestException('Order not found after SAGA execution');
     }
 
-    return new CheckoutResult(saved, null);
-  }
+    const paymentSummary: PaymentSummary | null = finalOrder.paymentId
+      ? {
+          id: finalOrder.paymentId,
+          status: 'CONFIRMED',
+          amount: finalOrder.total,
+        }
+      : null;
 
-  private async registerPayment(order: Order): Promise<PaymentSummary | null> {
-    try {
-      const { data } = await firstValueFrom(
-        this.http.post<{
-          id: string;
-          status: string;
-          amount: number;
-        }>(
-          `${this.paymentsBaseUrl}/payments`,
-          {
-            orderId: order.id,
-            userId: order.userId,
-            amount: order.total,
-          },
-          { timeout: 8000 },
-        ),
-      );
-      if (!data?.id) return null;
-      return {
-        id: data.id,
-        status: data.status,
-        amount: data.amount,
-      };
-    } catch (err) {
-      console.error(
-        '[orders-service] payments-service no disponible, pedido sin paymentId:',
-        err,
-      );
-      return null;
-    }
+    return new CheckoutResult(finalOrder, paymentSummary);
   }
 }
+

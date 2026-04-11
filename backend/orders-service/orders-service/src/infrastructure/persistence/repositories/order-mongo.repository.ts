@@ -56,6 +56,10 @@ export class OrderMongoRepository implements OrderRepositoryPort {
     return this.toDomain(doc);
   }
 
+  async deleteById(orderId: string): Promise<void> {
+    await this.orderModel.deleteOne({ id: orderId }).exec();
+  }
+
   private toDomain(doc: OrderDocument): Order {
     const items = doc.items.map(
       (i) => new OrderItem(i.productId, i.quantity, i.price),
